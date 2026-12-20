@@ -1,0 +1,318 @@
+data:
+  augmentation:
+    normalize:
+      mean:
+      - 0.485
+      - 0.456
+      - 0.406
+      std:
+      - 0.229
+      - 0.224
+      - 0.225
+    train:
+      gauss_noise: 0.1
+      horizontal_flip: 0.0
+      random_brightness_contrast: 0.2
+      vertical_flip: 0.0
+  batch_size: 8
+  image_size: 384
+  num_workers: 4
+  pin_memory: true
+  root_path: ../dataset
+  split_dir: ../dataset/splits_trainval_test_seed2026_v3
+  task_type_sampling_weights:
+    Regression: 0.16
+    classification: 0.34
+    detection: 0.17
+    segmentation: 0.33
+device:
+  device_ids:
+  - 0
+  mixed_precision: false
+  multi_gpu: false
+  use_cuda: true
+experiment:
+  checkpoint_freq: 10
+  name: tbme_v3_tssd
+  output_dir: outputs/tbme_v3_tssd
+  save_checkpoints: false
+  seed: 2027
+model:
+  agm_enabled: false
+  decoder:
+    dpt:
+      feature_channels: 256
+      out_channels: 128
+    dropout: 0.2
+    merge_policy: cat
+    pyramid_channels: 256
+    segmentation_channels: 128
+    separate_classification_fpn: true
+    separate_detection_fpn: true
+    separate_regression_fpn: true
+    type: fpn
+    use_fpn_for_classification: false
+    use_fpn_for_regression: true
+  encoder:
+    adapter:
+      channels: 256
+      interaction_heads: 16
+      interaction_indexes:
+      - - 0
+        - 5
+      - - 6
+        - 11
+      - - 12
+        - 17
+      - - 18
+        - 23
+      interaction_offset_range: 0.25
+      interaction_points: 4
+      pyramid_freeze_stages: 1
+      pyramid_pretrained: true
+      spm_stem_channels: 64
+      type: vit_adapter
+      vit_layer_mapping:
+      - 0
+      - 1
+      - 2
+      - 3
+    freeze_dino: true
+    lora:
+      alpha: 32.0
+      enabled: true
+      gated:
+        activation: sigmoid
+        embed_dim: 64
+        enabled: true
+        hidden_dim: null
+        max_scale: 0.5
+        prompt_sources:
+        - task_type
+        - task_id
+      lora_only: true
+      r: 16
+      target_modules:
+      - qkv
+      - proj
+      - fc1
+      - fc2
+    name: dinov3
+    out_indices:
+    - 2
+    - 9
+    - 16
+    - 23
+    pretrained: imagenet
+    timm_name: vit_large_patch16_dinov3.lvd1689m
+  feature_prompt:
+    condition_dim: 128
+    condition_source: task_type_plus_semantic
+    enabled: false
+    hidden_dim: 128
+    init_scale: 0.1
+  film:
+    embedding_dim: 64
+    use_affine: true
+    use_task_embedding: false
+  heads:
+    classification:
+      dropout: 0.3
+      mid_channels: 256
+      type: default
+    detection:
+      mid_channels: 128
+      num_anchors: 1
+      type: centernet
+    regression:
+      heatmap_size:
+      - 48
+      - 48
+      mid_channels: 128
+      reg_weight: 0.5
+      sigma: 0.07
+      type: dsnt
+    segmentation:
+      aux_loss_weights:
+      - 0.5
+      - 0.3
+      - 0.2
+      mid_channels: 128
+      num_aux_outputs: 3
+      num_blocks: 2
+      type: default
+      upsampling: 4
+      use_deep_supervision: false
+  moe:
+    balance_loss_weight: 0.05
+    dropout: 0.0
+    enabled: false
+    expert_hidden: 256
+    num_experts: 8
+    router_hidden: 256
+    stage_indices:
+    - 3
+    - 4
+    task_embedding_dim: 64
+    top_k: 1
+    use_residual: true
+    use_task_embedding: true
+  prompt_fpn:
+    attn_dropout: 0.1
+    condition_dim: 128
+    condition_source: task_type_plus_semantic
+    d_model: 128
+    decoder_backend: base_fpn
+    enabled: false
+    ffn_dropout: 0.1
+    ffn_ratio: 4.0
+    hidden_dim: 128
+    init_scale: 0.02
+    num_heads: 4
+    num_prompt_tokens: 4
+  task_prompt:
+    channels: 1
+    enabled: true
+    init_scale: 0.1
+    inject_mode: add
+    prompt_size: 32
+    use_num_classes: false
+    use_organ: true
+    use_tanh: true
+    use_task_name: true
+  use_film: false
+tasks:
+- num_classes: 2
+  task_id: FUGC
+  task_name: Regression
+- num_classes: 3
+  task_id: IUGC
+  task_name: Regression
+- num_classes: 2
+  task_id: fetal_femur
+  task_name: Regression
+- num_classes: 2
+  task_id: breast_2cls
+  task_name: classification
+- num_classes: 3
+  task_id: breast_3cls
+  task_name: classification
+- num_classes: 8
+  task_id: fetal_head_pos_cls
+  task_name: classification
+- num_classes: 6
+  task_id: fetal_plane_cls
+  task_name: classification
+- num_classes: 8
+  task_id: fetal_sacral_pos_cls
+  task_name: classification
+- num_classes: 2
+  task_id: liver_lesion_2cls
+  task_name: classification
+- num_classes: 2
+  task_id: lung_2cls
+  task_name: classification
+- num_classes: 3
+  task_id: lung_disease_3cls
+  task_name: classification
+- num_classes: 6
+  task_id: organ_cls
+  task_name: classification
+- num_classes: 1
+  task_id: spinal_cord_injury_loc
+  task_name: detection
+- num_classes: 1
+  task_id: thyroid_nodule_det
+  task_name: detection
+- num_classes: 1
+  task_id: uterine_fibroid_det
+  task_name: detection
+- num_classes: 2
+  task_id: breast_lesion
+  task_name: segmentation
+- num_classes: 4
+  task_id: cardiac_multi
+  task_name: segmentation
+- num_classes: 2
+  task_id: carotid_artery
+  task_name: segmentation
+- num_classes: 2
+  task_id: cervix
+  task_name: segmentation
+- num_classes: 3
+  task_id: cervix_multi
+  task_name: segmentation
+- num_classes: 5
+  task_id: fetal_abdomen_multi
+  task_name: segmentation
+- num_classes: 2
+  task_id: fetal_head
+  task_name: segmentation
+- num_classes: 2
+  task_id: fetal_heart
+  task_name: segmentation
+- num_classes: 3
+  task_id: head_symphysis_multi
+  task_name: segmentation
+- num_classes: 2
+  task_id: lung
+  task_name: segmentation
+- num_classes: 2
+  task_id: ovary_tumor
+  task_name: segmentation
+- num_classes: 2
+  task_id: thyroid_nodule
+  task_name: segmentation
+training:
+  accumulation_steps: 1
+  adaptive_loss:
+    enabled: false
+    init_log_vars: -1.0
+    learning_rate: 0.0001
+    warmup_epochs: 3
+  gradient_clip: 5.0
+  log_metrics: true
+  loss_configs:
+    classification:
+      type: CrossEntropyLoss
+    detection:
+      box_regression_weight: 1.0
+      classification_weight: 2.0
+      heatmap_alpha: 2.0
+      heatmap_gamma: 4.0
+      offset_weight: 1.0
+      size_weight: 1.0
+      type: Centernet
+    regression:
+      type: MSELoss
+    segmentation:
+      mode: multiclass
+      type: DiceLoss
+  loss_weights:
+    classification: 1.0
+    detection: 1.0
+    regression: 1.0
+    segmentation: 1.0
+  num_epochs: 100
+  optimizer:
+    encoder_lr_multiplier: 0.2
+    head_lr_multiplier: 1.0
+    learning_rate: 0.0001
+    lora_lr_multiplier: 1.0
+    type: AdamW
+    use_grouped_lr: true
+    weight_decay: 0.0001
+  print_freq: 100
+  scheduler:
+    T_max: 100
+    eta_min: 1e-6
+    type: CosineAnnealingLR
+  single_task:
+    enabled: false
+    task_id: ''
+    task_name: Detection
+validation:
+  enabled: true
+  freq: 1
+  metric_for_best: mean_score
+  save_best_model: true

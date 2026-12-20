@@ -1,0 +1,16 @@
+# No data, trained weights or generated outputs
+dataset/
+**/outputs/
+**/run_logs/
+**/__pycache__/
+*.pyc
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.tar
+*.tar.gz
+*.zip
+*.csv
+.env
+*.key
