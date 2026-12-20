@@ -1,0 +1,156 @@
+{
+  "rows": {
+    "total": 40388,
+    "trainval": 32310,
+    "test": 8078,
+    "test_fraction": 0.20000990393186094,
+    "fold_val": [
+      6462,
+      6462,
+      6461,
+      6462,
+      6463
+    ]
+  },
+  "classes": {
+    "breast_2cls": {
+      "classes": 2,
+      "val_classes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "breast_3cls": {
+      "classes": 3,
+      "val_classes": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "fetal_head_pos_cls": {
+      "classes": 8,
+      "val_classes": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "fetal_plane_cls": {
+      "classes": 6,
+      "val_classes": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "fetal_sacral_pos_cls": {
+      "classes": 8,
+      "val_classes": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ]
+    },
+    "liver_lesion_2cls": {
+      "classes": 2,
+      "val_classes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "lung_2cls": {
+      "classes": 2,
+      "val_classes": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "lung_disease_3cls": {
+      "classes": 3,
+      "val_classes": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "organ_cls": {
+      "classes": 6,
+      "val_classes": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  },
+  "paths": {
+    "image_path": {
+      "checked": 39544,
+      "missing": 0,
+      "examples": []
+    },
+    "mask_path": {
+      "checked": 20324,
+      "missing": 0,
+      "examples": []
+    }
+  },
+  "geometry": {
+    "bbox": {
+      "rows": 4333,
+      "invalid": 0,
+      "examples": [],
+      "out_of_bounds": 1,
+      "out_of_bounds_examples": [
+        {
+          "source_csv": "Det-1.TN5000.csv",
+          "source_row": 2999,
+          "image_path": "../Detection/One/Thyroid Nodule Detection and Classification_5,000/TN5000_forReview/JPEGImages/003813.jpg",
+          "x_min": 333.0,
+          "y_min": 73.0,
+          "x_max": 719.0,
+          "y_max": 351.0,
+          "width": 718,
+          "height": 500
+        }
+      ]
+    },
+    "point_1_xy": {
+      "present": 3702,
+      "invalid": 0
+    },
+    "point_2_xy": {
+      "present": 3702,
+      "invalid": 0
+    },
+    "point_3_xy": {
+      "present": 2818,
+      "invalid": 0
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "bbox_out_of_bounds_source_annotation"
+  ]
+}
